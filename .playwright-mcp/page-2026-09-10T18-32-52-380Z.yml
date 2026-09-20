@@ -1,0 +1,223 @@
+- generic [ref=e114]:
+  - complementary [ref=e115]:
+    - generic [ref=e121]:
+      - generic [ref=e122]:
+        - generic [ref=e123]: GARNET
+        - generic [ref=e124]: ERP
+      - generic [ref=e125]: FastAPI v1 Contract
+    - navigation [ref=e126]:
+      - link "Overview" [ref=e127] [cursor=pointer]:
+        - /url: /
+      - link "Commercial" [ref=e133] [cursor=pointer]:
+        - /url: /commercial
+      - link "Finance" [ref=e139] [cursor=pointer]:
+        - /url: /finance
+      - link "Procurement" [ref=e143] [cursor=pointer]:
+        - /url: /procurement
+      - link "Inventory" [ref=e148] [cursor=pointer]:
+        - /url: /inventory
+      - link "Asset" [ref=e159] [cursor=pointer]:
+        - /url: /asset
+      - link "Service & SLA" [ref=e162] [cursor=pointer]:
+        - /url: /service
+      - link "Audit & Logs" [ref=e165] [cursor=pointer]:
+        - /url: /audit
+    - paragraph [ref=e170]: ERP Intelligence Dashboard
+  - generic [ref=e171]:
+    - banner [ref=e172]:
+      - generic [ref=e173]:
+        - heading "Overview" [level=1] [ref=e174]
+        - paragraph [ref=e175]: ERP Intelligence Dashboard
+      - generic [ref=e176]:
+        - generic [ref=e177]:
+          - button "ID" [ref=e178]
+          - button "EN" [ref=e179]
+        - button "S System Administrator admin@isp.net" [ref=e181] [cursor=pointer]:
+          - generic [ref=e182]: S
+          - generic [ref=e183]:
+            - paragraph [ref=e184]: System Administrator
+            - paragraph [ref=e185]: admin@isp.net
+    - main [ref=e188]:
+      - generic [ref=e189]:
+        - generic [ref=e190]:
+          - generic [ref=e193]:
+            - heading "Overview" [level=1] [ref=e194]
+            - paragraph [ref=e195]: Ringkasan performa bisnis, kesehatan keuangan, dan operasional lintas divisi GARNET ISP
+          - generic [ref=e196]:
+            - textbox [ref=e198]
+            - button "Refresh Data" [ref=e199]
+        - generic [ref=e205]:
+          - generic [ref=e207]:
+            - generic [ref=e208]:
+              - generic [ref=e210]: Executive Summary · OVERVIEW
+              - generic [ref=e211]: "As of: 2026-09-01"
+            - paragraph [ref=e212]: Kinerja operasional ISP bulan September berada dalam zona sehat dengan pendapatan MRR Rp 1,45 M dan pemenuhan SLA 94.8%. Namun perhatian diperlukan pada risiko churn pelanggan segmen 50 Mbps dan penipisan stok kabel optik di Gudang Jakarta.
+          - generic [ref=e213]:
+            - generic [ref=e214]:
+              - generic [ref=e217]:
+                - paragraph [ref=e218]: Monthly Recurring Revenue
+                - generic [ref=e219]:
+                  - generic [ref=e220]: Rp 1,45 M
+                  - generic [ref=e221]: IDR
+              - generic [ref=e226]:
+                - generic [ref=e227]:
+                  - generic [ref=e231]: +3.2%
+                  - generic [ref=e232]: vs prev
+                - generic [ref=e233]: good
+            - generic [ref=e234]:
+              - generic [ref=e237]:
+                - paragraph [ref=e238]: Net Cash Flow
+                - generic [ref=e239]:
+                  - generic [ref=e240]: Rp 320 Jt
+                  - generic [ref=e241]: IDR
+              - generic [ref=e246]:
+                - generic [ref=e247]:
+                  - generic [ref=e251]: +5.4%
+                  - generic [ref=e252]: vs prev
+                - generic [ref=e253]: good
+            - generic [ref=e254]:
+              - generic [ref=e257]:
+                - paragraph [ref=e258]: Pencapaian SLA Operasional
+                - generic [ref=e259]: 94.8%
+              - generic [ref=e265]:
+                - generic [ref=e266]:
+                  - generic [ref=e270]: +2.1%
+                  - generic [ref=e271]: vs prev
+                - generic [ref=e272]: good
+            - generic [ref=e273]:
+              - generic [ref=e276]:
+                - paragraph [ref=e277]: Pelanggan Risiko Churn
+                - generic [ref=e278]:
+                  - generic [ref=e279]: 142 Akun
+                  - generic [ref=e280]: customers
+              - generic [ref=e285]:
+                - generic [ref=e286]:
+                  - generic [ref=e290]: +12.5%
+                  - generic [ref=e291]: vs prev
+                - generic [ref=e292]: critical
+          - generic [ref=e294]:
+            - generic [ref=e296]:
+              - heading "Indeks Kesehatan Domain Bisnis ISP" [level=3] [ref=e297]
+              - paragraph [ref=e300]: Skor performa 0-100 lintas 6 modul bisnis utama
+            - generic "Vega visualization" [ref=e302]:
+              - img [ref=e303]:
+                - generic [ref=e308]:
+                  - 'generic "X-axis titled ''Modul Bisnis'' for a discrete scale with 6 values: Asset, Commercial, Finance, Inventory, Procurement, Service" [ref=e312]':
+                    - generic [ref=e314]:
+                      - generic:
+                        - generic: Asset
+                        - generic: Commercial
+                        - generic: Finance
+                        - generic: Inventory
+                        - generic: Procurement
+                        - generic: Service
+                      - generic: Modul Bisnis
+                  - generic "Y-axis titled 'Indeks Performa (0-100)' for a linear scale with values from 0 to 100" [ref=e315]:
+                    - generic [ref=e317]:
+                      - generic:
+                        - generic: "0"
+                        - generic: "20"
+                        - generic: "40"
+                        - generic: "60"
+                        - generic: "80"
+                        - generic: "100"
+                      - generic: Indeks Performa (0-100)
+                  - generic [ref=e318]:
+                    - 'generic "domain: Commercial; score: 82; status: Bagus" [ref=e319]'
+                    - 'generic "domain: Finance; score: 88; status: Bagus" [ref=e320]'
+                    - 'generic "domain: Procurement; score: 75; status: Perhatian" [ref=e321]'
+                    - 'generic "domain: Inventory; score: 68; status: Perhatian" [ref=e322]'
+                    - 'generic "domain: Asset; score: 85; status: Bagus" [ref=e323]'
+                    - 'generic "domain: Service; score: 92; status: Bagus" [ref=e324]'
+                  - 'generic "Symbol legend titled ''status'' for fill color with 2 values: Bagus, Perhatian" [ref=e325]':
+                    - generic [ref=e327]:
+                      - generic [ref=e331]:
+                        - generic [ref=e332]: Bagus
+                        - generic [ref=e334]: Perhatian
+                      - generic: status
+          - generic [ref=e336]:
+            - heading "Penalaran Agen & Temuan Kritis" [level=3] [ref=e340]
+            - generic [ref=e342]:
+              - generic [ref=e344]:
+                - generic [ref=e345]: ACTION REQUIRED
+                - generic [ref=e348]: overview
+              - heading "Sinergi Tindakan Komersial & Layanan Operasi" [level=4] [ref=e349]
+              - paragraph [ref=e350]: Pelanggan dengan risiko churn tertinggi terkonsentrasi pada wilayah yang sempat mengalami degradasi jaringan 2 pekan lalu. Rekomendasi tindakan kompensasi kuota untuk memulihkan kepuasan.
+              - generic [ref=e351]:
+                - generic [ref=e352]: "Rekomendasi Tindakan Agen:"
+                - list [ref=e356]:
+                  - listitem [ref=e357]:
+                    - generic [ref=e361]: Integrasikan laporan tiket gangguan ke tim customer success sebelum jadwal perpanjangan kontrak.
+                  - listitem [ref=e362]:
+                    - generic [ref=e366]: Lakukan restock kabel optik darurat untuk menghindari penundaan aktivasi pelanggan baru.
+          - generic [ref=e368]:
+            - generic [ref=e369]:
+              - generic [ref=e370]:
+                - generic [ref=e371]:
+                  - heading "Audit Indeks Kinerja & Kesehatan Antar Domain ISP" [level=3] [ref=e374]
+                  - generic [ref=e375]: 6 Data
+                - paragraph [ref=e376]: Evaluasi pencapaian metrik utama dan status operasional per unit bisnis
+              - textbox "Cari dalam tabel audit..." [ref=e381]
+            - table [ref=e383]:
+              - rowgroup [ref=e384]:
+                - row [ref=e385]:
+                  - columnheader "Modul Bisnis" [ref=e386] [cursor=pointer]
+                  - columnheader "Metrik Utama" [ref=e389] [cursor=pointer]
+                  - columnheader "Target KPI" [ref=e392] [cursor=pointer]
+                  - columnheader "Realisasi Aktual" [ref=e395] [cursor=pointer]
+                  - columnheader "Skor Kesehatan" [ref=e398] [cursor=pointer]
+                  - columnheader "Status" [ref=e401] [cursor=pointer]
+              - rowgroup [ref=e404]:
+                - row [ref=e405]:
+                  - cell "Commercial" [ref=e406]
+                  - cell "Monthly Recurring Revenue" [ref=e407]
+                  - cell "Rp 1,40 M" [ref=e408]
+                  - cell "Rp 1,45 M" [ref=e409]
+                  - cell "82" [ref=e410]
+                  - cell "Bagus" [ref=e411]
+                - row [ref=e413]:
+                  - cell "Finance" [ref=e414]
+                  - cell "Net Operating Cash Flow" [ref=e415]
+                  - cell "Rp 300 Jt" [ref=e416]
+                  - cell "Rp 320 Jt" [ref=e417]
+                  - cell "88" [ref=e418]
+                  - cell "Bagus" [ref=e419]
+                - row [ref=e421]:
+                  - cell "Procurement" [ref=e422]
+                  - cell "Vendor On-Time Delivery" [ref=e423]
+                  - cell "90.0%" [ref=e424]
+                  - cell "83.3%" [ref=e425]
+                  - cell "75" [ref=e426]
+                  - cell "Perhatian" [ref=e427]
+                - row [ref=e429]:
+                  - cell "Inventory" [ref=e430]
+                  - cell "Stockout Runway Days" [ref=e431]
+                  - cell "30 Hari" [ref=e432]
+                  - cell "11 Hari" [ref=e433]
+                  - cell "68" [ref=e434]
+                  - cell "Perhatian" [ref=e435]
+                - row [ref=e437]:
+                  - cell "Asset" [ref=e438]
+                  - cell "Rasio Perangkat Prima" [ref=e439]
+                  - cell "95.0%" [ref=e440]
+                  - cell "96.2%" [ref=e441]
+                  - cell "85" [ref=e442]
+                  - cell "Bagus" [ref=e443]
+                - row [ref=e445]:
+                  - cell "Service" [ref=e446]
+                  - cell "Tingkat Kepatuhan SLA" [ref=e447]
+                  - cell "92.0%" [ref=e448]
+                  - cell "94.8%" [ref=e449]
+                  - cell "92" [ref=e450]
+                  - cell "Bagus" [ref=e451]
+          - generic [ref=e453]:
+            - generic [ref=e454]:
+              - generic [ref=e455]: AI Intelligence Engine
+              - generic [ref=e460]:
+                - generic [ref=e461]: executive_state_compiler_v1
+                - generic [ref=e462]: v1.0.0
+                - generic [ref=e463]: "ROC-AUC: 91.5%"
+                - generic [ref=e464]: current_cycle
+            - generic [ref=e465]:
+              - generic [ref=e466]: "Kompilasi: 11/9/2026, 01.32.50"
+              - generic [ref=e471]: Verified Contract v1

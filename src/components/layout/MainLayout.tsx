@@ -10,8 +10,8 @@ const titleMap: Record<string, TranslationKey> = {
   '/procurement': 'procurement',
   '/inventory': 'inventory',
   '/asset': 'asset',
+  '/service': 'service',
   '/audit': 'audit',
-  '/profile': 'profile',
 };
 
 export default function MainLayout() {

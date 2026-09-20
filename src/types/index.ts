@@ -1,323 +1,291 @@
 // ============================================================
-// GARNET Database Schema Types (for future API integration)
+// API CONTRACT & SCHEMA TYPES — ERP Intelligence Dashboard
+// Ground Truth: docs/api_contract.md & docs/openapi.json
 // ============================================================
 
-export type Status = 'ACTIVE' | 'INACTIVE' | 'SUSPENDED' | 'PENDING' | 'CANCELLED';
-export type PaymentStatus = 'PAID' | 'UNPAID' | 'PARTIAL' | 'OVERDUE' | 'PENDING';
-export type OrderStatus = 'DRAFT' | 'SUBMITTED' | 'APPROVED' | 'RECEIVED' | 'CANCELLED' | 'CLOSED';
-
-// Customer
-export interface Customer {
-  id: number;
-  customer_code: string;
-  customer_name: string;
-  email: string;
-  phone: string;
-  address: string;
-  city: string;
-  installation_date: string;
-  status: Status;
-  created_at?: string;
-  updated_at?: string;
+// ------------------------------------------------------------
+// 1. Universal Response Envelope
+// ------------------------------------------------------------
+export interface ResponseMeta {
+  request_id?: string;
+  timestamp?: string;
+  version?: string;
 }
 
-// Internet Package
-export interface InternetPackage {
-  id: number;
-  package_code: string;
-  package_name: string;
-  speed_mbps: number;
-  monthly_price: number;
-  description: string;
-  status: Status;
+export interface ResponseErrorDetail {
+  field?: string;
+  issue?: string;
+  [key: string]: unknown;
 }
 
-// Customer Subscription
-export interface CustomerSubscription {
-  id: number;
-  customer_id: number;
-  package_id: number;
-  subscription_no: string;
-  start_date: string;
-  end_date?: string | null;
-  monthly_fee: number;
-  billing_day: number;
-  status: Status;
-  // Joined fields for UI
-  customer_name?: string;
-  package_name?: string;
+export interface ResponseError {
+  code?: string;
+  message: string;
+  details?: ResponseErrorDetail[] | string | Record<string, unknown> | null;
 }
 
-// Sales Invoice
-export interface SalesInvoice {
-  id: number;
-  invoice_number: string;
-  customer_id: number;
-  subscription_id?: number;
-  invoice_period: string;
-  invoice_date: string;
-  due_date: string;
-  subtotal: number;
-  tax: number;
-  total_amount: number;
-  payment_status: PaymentStatus;
-  // Joined
-  customer_name?: string;
+export interface ResponseEnvelope<T> {
+  success: boolean;
+  data: T | null;
+  meta?: ResponseMeta;
+  error?: ResponseError | null;
 }
 
-// Sales Payment
-export interface SalesPayment {
-  id: number;
-  payment_number: string;
-  invoice_id: number;
-  payment_method: string;
-  payment_date: string;
-  amount: number;
-  payment_status: PaymentStatus;
-  employee_id?: number;
-  // Joined
-  invoice_number?: string;
-  employee_name?: string;
-}
-
-// Item
-export interface Item {
-  id: number;
-  item_code: string;
-  item_name: string;
-  category: string;
-  unit: string;
-  description: string;
-  status: Status;
-}
-
-// Warehouse
-export interface Warehouse {
-  id: number;
-  warehouse_code: string;
-  warehouse_name: string;
-  location: string;
-  status: Status;
-}
-
-// Stock
-export interface Stock {
-  id: number;
-  warehouse_id: number;
-  item_id: number;
-  quantity: number;
-  last_updated: string;
-  // Joined
-  warehouse_name?: string;
-  item_code?: string;
-  item_name?: string;
-  category?: string;
-  unit?: string;
-}
-
-// Stock Ledger
-export interface StockLedger {
-  id: number;
-  warehouse_id: number;
-  item_id: number;
-  employee_id?: number;
-  reference_type: string;
-  reference_id: string;
-  qty_in: number;
-  qty_out: number;
-  balance_qty: number;
-  remarks: string;
-  created_at: string;
-  // Joined
-  warehouse_name?: string;
-  item_name?: string;
-  employee_name?: string;
-}
-
-// Supplier
-export interface Supplier {
-  id: number;
-  supplier_code: string;
-  supplier_name: string;
-  email: string;
-  phone: string;
-  address: string;
-  city: string;
-  status: Status;
-}
-
-// Purchase Order
-export interface PurchaseOrder {
-  id: number;
-  order_number: string;
-  supplier_id: number;
-  warehouse_id: number;
-  employee_id?: number;
-  order_date: string;
-  tax: number;
-  discount: number;
-  total_amount: number;
-  status: OrderStatus;
-  // Joined
-  supplier_name?: string;
-  warehouse_name?: string;
-  employee_name?: string;
-}
-
-// Purchase Order Item
-export interface PurchaseOrderItem {
-  id: number;
-  purchase_order_id: number;
-  item_id: number;
-  quantity: number;
-  unit_price: number;
-  line_total: number;
-  // Joined
-  order_number?: string;
-  item_name?: string;
-}
-
-// Purchase Invoice
-export interface PurchaseInvoice {
-  id: number;
-  invoice_number: string;
-  purchase_order_id: number;
-  employee_id?: number;
-  invoice_date: string;
-  due_date: string;
-  tax: number;
-  total_amount: number;
-  payment_status: PaymentStatus;
-  // Joined
-  order_number?: string;
-  employee_name?: string;
-}
-
-// Purchase Payment
-export interface PurchasePayment {
-  id: number;
-  payment_number: string;
-  purchase_invoice_id: number;
-  employee_id?: number;
-  payment_method: string;
-  payment_date: string;
-  amount: number;
-  payment_status: PaymentStatus;
-  // Joined
-  invoice_number?: string;
-  employee_name?: string;
-}
-
-// Account
-export interface Account {
-  id: number;
-  account_code: string;
-  account_name: string;
-  account_type: 'ASSET' | 'LIABILITY' | 'EQUITY' | 'REVENUE' | 'EXPENSE';
-  status: Status;
-}
-
-// Journal Entry
-export interface JournalEntry {
-  id: number;
-  entry_number: string;
-  entry_date: string;
-  description: string;
-  created_by: number;
-  created_at: string;
-  // Joined
-  created_by_name?: string;
-}
-
-// Journal Entry Line
-export interface JournalEntryLine {
-  id: number;
-  journal_entry_id: number;
-  account_id: number;
-  debit: number;
-  credit: number;
-  // Joined
-  entry_number?: string;
-  account_code?: string;
-  account_name?: string;
-}
-
-// Department
-export interface Department {
-  id: number;
-  department_code: string;
-  department_name: string;
-  description: string;
-  // Computed
-  employee_count?: number;
-}
-
-// Employee
-export interface Employee {
-  id: number;
-  employee_code: string;
-  employee_name: string;
-  department_id: number;
-  email: string;
-  phone: string;
-  position: string;
-  hire_date: string;
-  status: Status;
-  // Joined
-  department_name?: string;
-}
-
-// Asset
-export interface Asset {
-  id: number;
-  asset_code: string;
-  asset_name: string;
-  category: string;
-  employee_id?: number;
-  department_id?: number;
-  purchase_date: string;
-  asset_value: number;
-  status: Status;
-  // Joined
-  employee_name?: string;
-  department_name?: string;
-}
-
-// Audit Log
-export interface AuditLog {
-  id: number;
-  user_id: number;
-  action: 'CREATE' | 'UPDATE' | 'DELETE' | 'VIEW' | 'LOGIN' | 'LOGOUT';
-  module: string;
-  table_name: string;
-  description: string;
-  created_at: string;
-  // Joined
-  user_name?: string;
-}
-
-// User Account (for header)
-export interface UserAccount {
-  id: number;
+// ------------------------------------------------------------
+// 2. Authentication & User Profile
+// ------------------------------------------------------------
+export interface UserResponse {
+  id: string;
   username: string;
   full_name: string;
-  role: string;
-  email: string;
+  email?: string | null;
+  is_active?: boolean;
 }
 
-// KPI
-export interface KpiItem {
+export interface TokenResponse {
+  access_token: string;
+  token_type?: string;
+  expires_in: number;
+  user: UserResponse;
+}
+
+export interface LoginRequest {
+  username: string;
+  password: string;
+}
+
+// ------------------------------------------------------------
+// 3. The Insight Package Contract (Core Dashboard Target)
+// ------------------------------------------------------------
+export type InsightModule =
+  | 'overview'
+  | 'commercial'
+  | 'finance'
+  | 'procurement'
+  | 'inventory'
+  | 'asset'
+  | 'service';
+
+export type MetricTrend = 'up' | 'down' | 'neutral';
+export type MetricStatus = 'good' | 'warning' | 'critical';
+export type InsightSeverity = 'info' | 'warning' | 'critical';
+
+export interface KeyMetric {
+  key: string;
+  label: string;
+  value: number;
+  formatted_value: string;
+  unit: string;
+  change_percentage?: number | null;
+  trend?: MetricTrend | null;
+  status?: MetricStatus | null;
+}
+
+export interface NarrativeInsight {
+  id: string;
+  domain: string;
+  severity: InsightSeverity;
   title: string;
-  value: string | number;
-  change?: string;
-  changeType?: 'up' | 'down' | 'neutral';
-  icon?: string;
+  narrative: string;
+  suggested_actions?: string[];
+}
+
+export interface Visualization {
+  chart_id: string;
+  title: string;
+  description: string;
+  chart_library?: 'vega-lite' | 'plotly';
+  spec: Record<string, unknown>;
+  data?: Record<string, unknown>[] | null;
+}
+
+export type AuditColumnType =
+  | 'text'
+  | 'number'
+  | 'currency'
+  | 'percentage'
+  | 'badge'
+  | 'date';
+
+export interface AuditColumn {
+  key: string;
+  label: string;
+  type?: AuditColumnType;
+}
+
+export interface AuditTable {
+  title: string;
+  description: string;
+  columns: AuditColumn[];
+  rows: Record<string, unknown>[];
+  total_records: number;
+}
+
+export interface ModelMetadata {
+  model_name: string;
+  version: string;
+  prediction_window?: string | null;
+  confidence_score?: number | null;
+  last_trained_at?: string | null;
+}
+
+export interface InsightPackage {
+  module: string;
+  as_of_date: string;
+  executive_summary: string;
+  key_metrics: KeyMetric[];
+  narrative_insights: NarrativeInsight[];
+  visualizations: Visualization[];
+  audit_table?: AuditTable | null;
+  model_metadata?: ModelMetadata[];
+  generated_at: string;
+}
+
+// ------------------------------------------------------------
+// 4. Machine Learning & Predictive Intelligence Types (Zone 2)
+// ------------------------------------------------------------
+export interface TopRiskFactor {
+  feature: string;
+  impact: string;
+  severity: 'LOW' | 'MEDIUM' | 'HIGH';
+  importance_weight?: number;
+  value?: unknown;
   description?: string;
 }
 
-// Chart data helpers
-export interface ChartDataPoint {
+export interface HighRiskCustomer {
+  customer_id: number | string;
+  customer_name: string;
+  city: string;
+  customer_status: string;
+  snapshot_date: string;
+  churn_probability: number;
+  risk_level: 'HIGH' | 'MEDIUM' | 'LOW';
+  risk_tier_rank?: number;
+  top_risk_factors?: TopRiskFactor[];
+  model_version?: string;
+}
+
+export interface CustomerRiskProfile {
+  customer_id: number | string;
+  customer_name: string;
+  churn_probability: number;
+  risk_level: string;
+  shap_values?: Record<string, number>;
+  recommendations?: string[];
+}
+
+export interface ModelTrainRequest {
+  model_name?: string | null;
+  model_version?: string | null;
+  preset?: string | null;
+  test_size_ratio?: number;
+  hyperparameters?: Record<string, unknown> | null;
+  set_as_active?: boolean;
+}
+
+export interface ModelTrainResponse {
+  model_name: string;
+  model_version: string;
+  status: string;
+  trained_at: string;
+  total_samples: number;
+  metrics?: {
+    roc_auc?: number;
+    pr_auc?: number;
+    f1_score?: number;
+    precision?: number;
+    recall?: number;
+    brier_score?: number;
+    confusion_matrix?: number[][];
+    [key: string]: unknown;
+  };
+  top_global_features?: Array<{ feature: string; importance: number }>;
+  is_active?: boolean;
+}
+
+export interface ModelMetadataResponse {
+  model_name: string;
+  model_version: string;
+  algorithm?: string | null;
+  trained_at?: string | null;
+  features?: string[];
+  metrics?: Record<string, unknown> | null;
+  is_active?: boolean;
+}
+
+export interface BatchPredictionResponse {
+  snapshot_date: string;
+  model_version: string;
+  total_evaluated: number;
+  high_risk_count: number;
+  medium_risk_count: number;
+  low_risk_count: number;
+  average_churn_probability: number;
+  rows_saved: number;
+}
+
+// ------------------------------------------------------------
+// 5. Ingestion Pipeline & Quality Audit Types (Zone 3)
+// ------------------------------------------------------------
+export interface IngestionSourceMode {
+  source_type: string;
+  is_mock_data: boolean;
+  environment: string;
+  scheduler_enabled: boolean;
+  warning?: string;
+}
+
+export interface BatchLogItem {
+  batch_id: string;
+  source_table: string;
+  watermark_start?: string | null;
+  watermark_end?: string | null;
+  rows_extracted: number;
+  rows_staged: number;
+  is_mock_data: boolean;
+  status: string;
+  duration_seconds: number;
+  executed_at: string;
+}
+
+export interface DataQualityLogItem {
+  check_id: string;
+  table_name: string;
+  column_name?: string | null;
+  rule_type: string;
+  status: 'PASS' | 'WARN' | 'FAIL';
+  failed_rows_count: number;
+  sample_failures?: unknown[] | null;
+  checked_at: string;
+}
+
+export interface SchedulerJobItem {
+  job_id: string;
   name: string;
-  value: number;
-  [key: string]: string | number;
+  trigger: string;
+  next_run_time?: string | null;
+}
+
+// ------------------------------------------------------------
+// 6. Health & System Readiness Types
+// ------------------------------------------------------------
+export interface HealthResponse {
+  status: string;
+  timestamp: string;
+  version: string;
+  environment: string;
+  components?: {
+    database?: {
+      status: string;
+      latency_ms?: number;
+      pool_size?: number;
+      active_connections?: number;
+    };
+    feature_store?: {
+      status: string;
+      schemas?: string[];
+    };
+    [key: string]: unknown;
+  };
 }

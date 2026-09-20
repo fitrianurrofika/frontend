@@ -1,0 +1,47 @@
+- generic [ref=e3]:
+  - complementary [ref=e4]:
+    - generic [ref=e10]:
+      - generic [ref=e11]:
+        - generic [ref=e12]: GARNET
+        - generic [ref=e13]: ERP
+      - generic [ref=e14]: FastAPI v1 Contract
+    - navigation [ref=e15]:
+      - link "Overview" [ref=e16] [cursor=pointer]:
+        - /url: /
+      - link "Commercial" [ref=e22] [cursor=pointer]:
+        - /url: /commercial
+      - link "Finance" [ref=e28] [cursor=pointer]:
+        - /url: /finance
+      - link "Procurement" [ref=e32] [cursor=pointer]:
+        - /url: /procurement
+      - link "Inventory" [ref=e37] [cursor=pointer]:
+        - /url: /inventory
+      - link "Asset" [ref=e48] [cursor=pointer]:
+        - /url: /asset
+      - link "Service & SLA" [ref=e51] [cursor=pointer]:
+        - /url: /service
+      - link "Audit & Logs" [ref=e54] [cursor=pointer]:
+        - /url: /audit
+    - paragraph [ref=e59]: ERP Intelligence Dashboard
+  - generic [ref=e60]:
+    - banner [ref=e61]:
+      - generic [ref=e62]:
+        - heading "Overview" [level=1] [ref=e63]
+        - paragraph [ref=e64]: ERP Intelligence Dashboard
+      - generic [ref=e65]:
+        - generic [ref=e66]:
+          - button "ID" [ref=e67]
+          - button "EN" [ref=e68]
+        - button "S System Administrator admin@isp.net" [ref=e70] [cursor=pointer]:
+          - generic [ref=e71]: S
+          - generic [ref=e72]:
+            - paragraph [ref=e73]: System Administrator
+            - paragraph [ref=e74]: admin@isp.net
+    - main [ref=e77]:
+      - generic [ref=e80]:
+        - generic [ref=e81]:
+          - heading "Overview" [level=1] [ref=e82]
+          - paragraph [ref=e83]: Ringkasan performa bisnis, kesehatan keuangan, dan operasional lintas divisi GARNET ISP
+        - generic [ref=e85]:
+          - textbox [ref=e87]
+          - button "Refresh Data" [disabled] [ref=e88] [cursor=pointer]

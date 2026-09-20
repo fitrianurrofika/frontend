@@ -1,0 +1,50 @@
+- generic [ref=e3]:
+  - generic [ref=e4]:
+    - generic [ref=e5]:
+      - generic [ref=e6]: Sistem Enterprise Aktif
+      - generic [ref=e17]:
+        - generic [ref=e18]:
+          - generic [ref=e19]: GARNET
+          - generic [ref=e20]: ERP
+        - generic [ref=e21]: Intelligence Dashboard
+      - paragraph [ref=e22]: Platform ERP terintegrasi untuk analitik komprehensif, operasional jaringan, performa keuangan, dan logistik ISP.
+    - generic [ref=e23]:
+      - generic [ref=e28]:
+        - heading "Commercial & Revenue Intel" [level=3] [ref=e29]
+        - paragraph [ref=e30]: Insight pelanggan, MRR, dan tren pertumbuhan bisnis ISP secara real-time.
+      - generic [ref=e36]:
+        - heading "Finance & Cashflow Watchdog" [level=3] [ref=e37]
+        - paragraph [ref=e38]: Monitoring AR/AP aging, rasio penagihan, dan rekonsiliasi arus kas.
+      - generic [ref=e51]:
+        - heading "Inventory & Procurement Sync" [level=3] [ref=e52]
+        - paragraph [ref=e53]: Manajemen stok gudang multi-cabang, purchase order, dan audit aset.
+    - generic [ref=e54]:
+      - generic [ref=e55]: 256-bit Encrypted Session
+      - generic [ref=e60]: Real-time KPI Intelligence
+  - generic [ref=e64]:
+    - generic [ref=e66]:
+      - button "🇮🇩 ID" [ref=e67]
+      - button "🇬🇧 EN" [ref=e68]
+    - generic [ref=e70]:
+      - generic [ref=e71]:
+        - generic [ref=e72]: Selamat Datang Kembali
+        - heading "Masuk ke Dashboard" [level=2] [ref=e75]
+        - paragraph [ref=e76]: Akses analitik ERP, laporan komersial, & keuangan.
+      - generic [ref=e77]:
+        - generic [ref=e78]:
+          - generic [ref=e79]: Username
+          - textbox "Masukkan username" [ref=e84]: admin@isp.net
+        - generic [ref=e85]:
+          - generic [ref=e86]: Password
+          - generic [ref=e87]:
+            - textbox "••••••••" [ref=e91]: SecretPassword123!
+            - button "Tampilkan password" [ref=e92]
+        - generic [ref=e97] [cursor=pointer]:
+          - checkbox "Ingat saya" [ref=e98]
+          - generic [ref=e99]: Ingat saya
+        - button "Masuk" [ref=e100]
+      - generic [ref=e105]:
+        - button "Gunakan Akun Default (admin@isp.net)" [active] [ref=e106] [cursor=pointer]
+        - paragraph [ref=e107]:
+          - generic [ref=e111]: GARNET Intelligence Enterprise · FastAPI v1
+    - paragraph [ref=e113]: © 2026 GARNET ERP · PT Global Infra Internet

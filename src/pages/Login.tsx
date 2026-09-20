@@ -421,10 +421,10 @@ export default function Login() {
               </button>
             </form>
 
-            <div className="mt-6 pt-5 border-t border-slate-100 text-center">
-              <p className="text-[11px] text-slate-500 flex items-center justify-center gap-1.5 font-medium">
+            <div className="mt-5 pt-4 border-t border-slate-100 flex flex-col gap-2">
+              <p className="text-[11px] text-slate-500 flex items-center justify-center gap-1.5 font-medium mt-1">
                 <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
-                <span>GARNET Intelligence Enterprise</span>
+                <span>GARNET Intelligence Enterprise · FastAPI v1</span>
               </p>
             </div>
           </div>

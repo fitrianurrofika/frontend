@@ -7,11 +7,17 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import { apiFetch, login as apiLogin, logout as apiLogout } from '@/services/api';
-import type { UserAccount } from '@/types';
+import {
+  getToken,
+  getCurrentUser,
+  login as apiLogin,
+  logout as apiLogout,
+  USER_KEY,
+} from '@/services/api';
+import type { UserResponse } from '@/types';
 
 type AuthContextValue = {
-  user: UserAccount | null;
+  user: UserResponse | null;
   loading: boolean;
   isAuthenticated: boolean;
   login: (username: string, password: string) => Promise<void>;
@@ -22,42 +28,36 @@ type AuthContextValue = {
 const AuthContext = createContext<AuthContextValue | null>(null);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<UserAccount | null>(null);
+  const [user, setUser] = useState<UserResponse | null>(null);
   const [loading, setLoading] = useState(true);
 
   const refreshUser = useCallback(async () => {
-    const token = localStorage.getItem('garnet_token');
-    const cachedUser = localStorage.getItem('garnet_user');
+    const token = getToken();
+    const cachedUser = localStorage.getItem(USER_KEY);
+
     if (!token) {
       setUser(null);
       setLoading(false);
       return;
     }
+
+    // Use cached user first for instant UI response
+    if (cachedUser) {
+      try {
+        setUser(JSON.parse(cachedUser));
+      } catch {
+        /* ignore parsing error */
+      }
+    }
+
     try {
-      const me = await apiFetch<UserAccount>('/auth/me');
+      const me = await getCurrentUser();
       setUser(me);
-      localStorage.setItem('garnet_user', JSON.stringify(me));
+      localStorage.setItem(USER_KEY, JSON.stringify(me));
     } catch {
-      if (cachedUser) {
-        try {
-          setUser(JSON.parse(cachedUser));
-        } catch {
-          setUser({
-            id: 1,
-            username: 'admin',
-            full_name: 'Administrator',
-            role: 'Super Admin',
-            email: 'admin@garnet.id',
-          });
-        }
-      } else {
-        setUser({
-          id: 1,
-          username: 'admin',
-          full_name: 'Administrator',
-          role: 'Super Admin',
-          email: 'admin@garnet.id',
-        });
+      // If token expired or network failed
+      if (!cachedUser) {
+        setUser(null);
       }
     } finally {
       setLoading(false);

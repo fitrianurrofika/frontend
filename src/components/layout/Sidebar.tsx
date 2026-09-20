@@ -6,6 +6,7 @@ import {
   ShoppingCart,
   Boxes,
   HardDrive,
+  Activity,
   ScrollText,
 } from 'lucide-react';
 import { cn } from '@/utils/cn';
@@ -18,6 +19,7 @@ const navItems = [
   { to: '/procurement', key: 'procurement' as const, icon: ShoppingCart },
   { to: '/inventory', key: 'inventory' as const, icon: Boxes },
   { to: '/asset', key: 'asset' as const, icon: HardDrive },
+  { to: '/service', key: 'service' as const, icon: Activity },
   { to: '/audit', key: 'audit' as const, icon: ScrollText },
 ];
 
@@ -62,16 +64,13 @@ export default function Sidebar() {
             </defs>
           </svg>
         </div>
-        <div className="flex flex-col">
-          <div className="flex items-center gap-1.5">
-            <span className="text-lg font-black tracking-wider bg-gradient-to-r from-navy-950 via-slate-900 to-indigo-950 bg-clip-text text-transparent leading-none">
-              GARNET
-            </span>
-            <span className="rounded bg-rose-100 text-rose-700 text-[9px] font-bold px-1 py-0.2 border border-rose-200">
-              ERP
-            </span>
-          </div>
-          <span className="text-[10px] text-slate-400 font-medium">Intelligence v2.4</span>
+        <div className="flex items-center gap-1.5">
+          <span className="text-lg font-black tracking-wider bg-gradient-to-r from-navy-950 via-slate-900 to-indigo-950 bg-clip-text text-transparent leading-none">
+            GARNET
+          </span>
+          <span className="rounded bg-rose-100 text-rose-700 text-[9px] font-bold px-1 py-0.2 border border-rose-200">
+            ERP
+          </span>
         </div>
       </div>
 
@@ -85,7 +84,7 @@ export default function Sidebar() {
               cn(
                 'flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors',
                 isActive
-                  ? 'bg-navy-900 text-white'
+                  ? 'bg-navy-900 text-white shadow-xs'
                   : 'text-slate-600 hover:bg-navy-50 hover:text-navy-900'
               )
             }

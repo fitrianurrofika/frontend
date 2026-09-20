@@ -4,13 +4,13 @@ import { AuthProvider } from '@/context/AuthContext';
 import ProtectedRoute from '@/components/auth/ProtectedRoute';
 import MainLayout from '@/components/layout/MainLayout';
 import Login from '@/pages/Login';
-import Profile from '@/pages/Profile';
 import Overview from '@/pages/Overview';
 import Commercial from '@/pages/Commercial';
 import Finance from '@/pages/Finance';
 import ProcurementInsight from '@/pages/ProcurementInsight';
 import InventoryInsight from '@/pages/InventoryInsight';
 import AssetInsight from '@/pages/AssetInsight';
+import ServiceInsight from '@/pages/ServiceInsight';
 import AuditInsight from '@/pages/AuditInsight';
 
 export default function App() {
@@ -28,8 +28,8 @@ export default function App() {
                 <Route path="procurement" element={<ProcurementInsight />} />
                 <Route path="inventory" element={<InventoryInsight />} />
                 <Route path="asset" element={<AssetInsight />} />
+                <Route path="service" element={<ServiceInsight />} />
                 <Route path="audit" element={<AuditInsight />} />
-                <Route path="profile" element={<Profile />} />
               </Route>
             </Route>
             <Route path="*" element={<Navigate to="/" replace />} />
